@@ -1,0 +1,59 @@
+Windows Registry Editor Version 5.00
+
+; Per-user DirectInput/Joystick OEMForceFeedback registration for:
+;   VID=0xCAFE, PID=0x4020
+;
+; Purpose: make DirectInput enumerate ConstantForce/Spring/Damper and allow CreateEffect().
+;
+; Notes:
+; - Some systems consult HKLM instead of HKCU. If this file has no effect, use the
+;   accompanying HKLM version (run as Administrator).
+; - Uninstall file: oem_ffb_VID_CAFE_PID_4020_REMOVE_HKCU.reg
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020]
+"OEMName"="RP2040 DCS FFB Probe"
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\Axes\0]
+; DIFFOBJECTATTRIBUTES (DWORD dwFFMaxForce=10N, DWORD dwFFForceResolution=256steps)
+"FFAttributes"=hex:0a,00,00,00,00,01,00,00
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\Axes\1]
+; DIFFOBJECTATTRIBUTES (DWORD dwFFMaxForce=10N, DWORD dwFFForceResolution=256steps)
+"FFAttributes"=hex:0a,00,00,00,00,01,00,00
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\OEMForceFeedback]
+; DIFFDEVICEATTRIBUTES (DWORD dwFlags=0, DWORD dwFFSamplePeriod, DWORD dwFFMinTimeResolution)
+; Using 1,000,000us here to match what the built-in PID driver tends to write.
+"Attributes"=hex:00,00,00,00,40,42,0f,00,40,42,0f,00
+; Microsoft USB PID Class Driver (pid.dll)
+"CLSID"="{EEC6993A-B3FD-11D2-A916-00C04FB98638}"
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\OEMForceFeedback\Effects\{13541C20-8E33-11D0-9AD0-00A0C9A06E35}]
+@="GUID_ConstantForce"
+; DIEFFECTATTRIBUTES (must be internally consistent):
+;   dwEffectId=0x000F0026 (PID page << 16 | ET Constant Force)
+;   dwEffType=0x00000601 (ConstantForce + FFATTACK + FFFADE; no STARTDELAY)
+;   dwStaticParams=0x000001FF (DX5 params; includes AXES/DIRECTION/ENVELOPE; no STARTDELAY)
+;   dwDynamicParams=0x000001FF
+;   dwCoords=0x00000010 (DIEFF_CARTESIAN)
+"Attributes"=hex:26,00,0f,00,01,06,00,00,ff,01,00,00,ff,01,00,00,10,00,00,00
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\OEMForceFeedback\Effects\{13541C27-8E33-11D0-9AD0-00A0C9A06E35}]
+@="GUID_Spring"
+; DIEFFECTATTRIBUTES:
+;   dwEffectId=0x000F0040 (PID page << 16 | ET Spring)
+;   dwEffType=0x0000C804 (Condition + FFATTACK + FFFADE)
+;   dwStaticParams=0x00000365
+;   dwDynamicParams=0x00000365
+;   dwCoords=0x00000010 (DIEFF_CARTESIAN)
+"Attributes"=hex:40,00,0f,00,04,c8,00,00,65,03,00,00,65,03,00,00,10,00,00,00
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\OEMForceFeedback\Effects\{13541C28-8E33-11D0-9AD0-00A0C9A06E35}]
+@="GUID_Damper"
+; DIEFFECTATTRIBUTES:
+;   dwEffectId=0x000F0041 (PID page << 16 | ET Damper)
+;   dwEffType=0x0000C804 (Condition + FFATTACK + FFFADE)
+;   dwStaticParams=0x00000365
+;   dwDynamicParams=0x00000365
+;   dwCoords=0x00000010 (DIEFF_CARTESIAN)
+"Attributes"=hex:41,00,0f,00,04,c8,00,00,65,03,00,00,65,03,00,00,10,00,00,00

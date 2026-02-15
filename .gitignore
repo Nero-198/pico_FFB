@@ -1,0 +1,33 @@
+# Build output
+build/
+build_ninja/
+
+# CMake artifacts
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+
+# Ninja artifacts
+**/*.ninja
+**/*.ninja_deps
+**/*.ninja_log
+
+# Tooling artifacts
+**/compile_commands.json
+**/.cache/
+
+# Object and binary files
+**/*.o
+**/*.obj
+**/*.a
+**/*.so
+**/*.d
+**/*.elf
+**/*.bin
+**/*.uf2
+**/*.map
+**/*.dis
+
+# OS junk
+.DS_Store

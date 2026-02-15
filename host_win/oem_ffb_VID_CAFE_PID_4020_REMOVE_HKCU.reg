@@ -1,0 +1,13 @@
+Windows Registry Editor Version 5.00
+
+; Best-effort removal of the per-user keys/values added by:
+;   oem_ffb_VID_CAFE_PID_4020_HKCU.reg
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\Axes\0]
+"FFAttributes"=-
+
+[HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\Axes\1]
+"FFAttributes"=-
+
+[-HKEY_CURRENT_USER\System\CurrentControlSet\Control\MediaProperties\PrivateProperties\Joystick\OEM\VID_CAFE&PID_4020\OEMForceFeedback]
+
